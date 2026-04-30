@@ -12,7 +12,7 @@ export default function RecordList({
   selectedPlayer,
   setSelectedPlayer,
   onDelete,
-  title = "기록 목록 🎯",
+  title = "BATTLE ARCHIVE",
   showControls = true,
   maxItems,
 }) {
@@ -71,7 +71,7 @@ export default function RecordList({
         <div className="row">
           <input
             className="input"
-            placeholder="검색"
+            placeholder="로그 검색"
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
           />
@@ -80,7 +80,7 @@ export default function RecordList({
             value={selectedPlayer}
             onChange={(e) => handlePlayerChange(e.target.value)}
           >
-            <option value="">전체 참가자</option>
+            <option value="">ALL PARTY</option>
             {players.map((player) => (
               <option key={player} value={player}>
                 {player}
@@ -92,41 +92,41 @@ export default function RecordList({
       <div className="list">
         {visibleRecords.map((record) => (
           <article key={record.id} className="list-item">
-            <div>
-              <p className="record-date">{record.date}</p>
+            <div className="battle-log-main">
+              <p className="record-date">TURN {record.date}</p>
               <p className="muted">
                 {joinPlayers(record.players)} ({record.players?.length || 0}명)
               </p>
               <div className="meta-row">
                 <span className="meta-pill">
-                  후원자: <span className="sponsor-name">{record.loser || record.payer}</span>
+                  SPONSOR <span className="sponsor-name">{record.loser || record.payer}</span>
                 </span>
                 <span className="meta-pill">
-                  구매: <span className="meta-value">{record.item || "아이스크림"}</span>
+                  LOOT <span className="meta-value">{record.item || "아이스크림"}</span>
                 </span>
                 <span className="meta-pill">
-                  금액: <span className="meta-value">{formatKrw(record.amount)}</span>
+                  GOLD <span className="meta-value">{formatKrw(record.amount)}</span>
                 </span>
               </div>
               {record.memo ? <p className="muted">{record.memo}</p> : null}
             </div>
             <Button variant="secondary" onClick={() => handleDelete(record.id)}>
-              삭제
+              DELETE
             </Button>
           </article>
         ))}
-        {visibleRecords.length === 0 ? <p className="muted">기록이 없어요.</p> : null}
+        {visibleRecords.length === 0 ? <p className="muted">아직 전투 로그가 없어요.</p> : null}
       </div>
 
       {confirmDeleteId ? (
         <div className="confirm-overlay" role="dialog" aria-modal="true" aria-label="삭제 확인">
           <div className="confirm-panel">
-            <p className="section-title">기록 삭제 확인</p>
-            <p className="muted">정말 이 기록을 삭제할까요?</p>
+            <p className="section-title">DELETE LOG</p>
+            <p className="muted">정말 이 전투 로그를 삭제할까요?</p>
             <div className="confirm-actions">
-              <Button onClick={confirmDelete}>삭제</Button>
+              <Button onClick={confirmDelete}>DELETE</Button>
               <Button variant="secondary" onClick={() => setConfirmDeleteId(null)}>
-                취소
+                CANCEL
               </Button>
             </div>
           </div>

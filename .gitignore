@@ -10,10 +10,26 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-*.local
 .next
 out
-.env.local
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Vercel
+.vercel
+
+# Test / coverage
+coverage
+*.lcov
+
+# Caches
+.turbo
+.eslintcache
+.cache
 
 # Editor directories and files
 .vscode/*

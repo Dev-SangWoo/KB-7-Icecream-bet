@@ -29,18 +29,18 @@ export default function StatsDashboard({ records }) {
 
   return (
     <Card decoration="tack">
-      <h2 className="section-title">통계 대시보드 📊</h2>
+      <h2 className="section-title">PARTY STATUS</h2>
       <div className="stats-summary-row" role="group" aria-label="전체 요약">
         <div className="stats-summary-bubble stats-summary-bubble--a">
-          총 게임 <span className="stats-summary-num">{stats.totalGames}</span>
+          BATTLES <span className="stats-summary-num">{stats.totalGames}</span>
         </div>
         <div className="stats-summary-bubble stats-summary-bubble--b">
-          총 금액 <span className="stats-summary-num">{formatKrw(stats.totalAmount)}</span>
+          GOLD SPENT <span className="stats-summary-num">{formatKrw(stats.totalAmount)}</span>
         </div>
       </div>
       <div className="stats-filter-row">
         <label htmlFor="stats-sort-filter" className="muted stats-filter-label">
-          정렬 기준
+          SORT
         </label>
         <select
           id="stats-sort-filter"
@@ -48,28 +48,29 @@ export default function StatsDashboard({ records }) {
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
         >
-          <option value="wins">승 많은 순</option>
-          <option value="losses">패 많은 순</option>
-          <option value="amount">기부 금액 큰 순</option>
-          <option value="name">이름순</option>
+          <option value="wins">WIN RANK</option>
+          <option value="losses">LOSE RANK</option>
+          <option value="amount">GOLD RANK</option>
+          <option value="name">NAME</option>
         </select>
       </div>
       <div className="stats-players">
-        {sortedPlayers.map((player) => (
+        {sortedPlayers.map((player, index) => (
           <article key={player.name} className="player-stat-card">
+            <span className="player-rank">#{index + 1}</span>
             <div className="player-stat-header">
               <PlayerProfileAvatar name={player.name} size={52} />
               <p className="player-name">{player.name}</p>
             </div>
             <div className="player-meta-grid">
-              <span className="meta-pill">승: {player.wins}</span>
-              <span className="meta-pill">패: {player.losses}</span>
-              <span className="meta-pill">기부 횟수: {player.paidCount}</span>
-              <span className="meta-pill">기부 금액: {formatKrw(player.paidAmount)}</span>
+              <span className="meta-pill">WIN {player.wins}</span>
+              <span className="meta-pill">LOSE {player.losses}</span>
+              <span className="meta-pill">PAY {player.paidCount}</span>
+              <span className="meta-pill">GOLD {formatKrw(player.paidAmount)}</span>
             </div>
           </article>
         ))}
-        {sortedPlayers.length === 0 ? <p className="muted">아직 통계가 없어요.</p> : null}
+        {sortedPlayers.length === 0 ? <p className="muted">아직 파티 스탯이 없어요.</p> : null}
       </div>
     </Card>
   );

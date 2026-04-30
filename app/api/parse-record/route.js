@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 import { NextResponse } from "next/server";
-import { buildParsePrompt } from "../../../lib/ai/parsePrompt";
+import { buildParsePrompt, shiftDate } from "../../../lib/ai/parsePrompt";
 
 export const runtime = "nodejs";
 
@@ -41,7 +41,13 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: "empty_input" }, { status: 400 });
   }
 
-  const prompt = buildParsePrompt(input, { players });
+  const today = new Date().toISOString().slice(0, 10);
+  const prompt = buildParsePrompt(input, {
+    players,
+    today,
+    yesterday: shiftDate(today, -1),
+    twoDaysAgo: shiftDate(today, -2),
+  });
   const modelId = getModelId();
 
   try {

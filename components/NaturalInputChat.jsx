@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Button from "./ui/Button";
 import Card from "./ui/Card";
-import { buildParsePrompt, fallbackParse } from "../lib/ai/parsePrompt";
+import { fallbackParse, getRelativeDateFromText } from "../lib/ai/parsePrompt";
 import { parseDraftJson } from "../lib/ai/parseModelOutput";
 
 async function parseViaGeminiApi(input, players) {
@@ -32,7 +32,7 @@ export default function NaturalInputChat({ existingPlayers, onDraft, compact = f
         const fb = fallbackParse(text);
         onDraft(fb);
         setQuestion(fb.followupQuestion || "");
-        setHint("서버 오류로 규칙 기반으로 채웠어요.");
+        setHint("SYSTEM: 서버 오류로 기본 분석을 실행했습니다.");
         return;
       }
 
@@ -41,50 +41,52 @@ export default function NaturalInputChat({ existingPlayers, onDraft, compact = f
         onDraft(fb);
         setQuestion(fb.followupQuestion || "");
         if (data?.error === "no_key") {
-          setHint(data.message || "API 키가 없어 규칙 기반으로 채웠어요.");
+          setHint(data.message || "SYSTEM: API 키가 없어 기본 분석을 실행했습니다.");
         } else if (data?.error === "quota") {
-          setHint("API 호출 한도에 걸렸어요. 잠시 후 다시 시도하거나 규칙 기반 결과를 확인해 주세요.");
+          setHint("SYSTEM: 호출 한도에 도달했습니다. 잠시 후 다시 시도하세요.");
         } else if (data?.error === "gemini_failed" || data?.error === "empty_response") {
-          setHint(data.message ? `AI 오류: ${data.message}` : "AI 응답이 없어 규칙 기반으로 채웠어요.");
+          setHint(data.message ? `SYSTEM ERROR: ${data.message}` : "SYSTEM: AI 응답이 비어 기본 분석을 실행했습니다.");
         } else {
-          setHint("자연어 파싱에 실패해 규칙 기반으로 채웠어요.");
+          setHint("SYSTEM: 전투 로그 분석에 실패해 기본 분석을 실행했습니다.");
         }
         return;
       }
 
       const parsed = parseDraftJson(data.text);
       if (parsed.ok) {
-        onDraft(parsed.draft);
-        setQuestion(parsed.draft.followupQuestion || "");
-        setHint("내기 추가 창이 열렸어요. 구매 항목 등을 확인한 뒤 저장하세요.");
+        const relativeDate = getRelativeDateFromText(text);
+        const draft = relativeDate ? { ...parsed.draft, date: relativeDate } : parsed.draft;
+        onDraft(draft);
+        setQuestion(draft.followupQuestion || "");
+        setHint("SYSTEM: 전투 기록 창이 열렸습니다. 항목을 확인하고 저장하세요.");
       } else {
         const fb = fallbackParse(text);
         onDraft(fb);
         setQuestion(fb.followupQuestion || "");
-        setHint("AI 출력 해석에 실패해서 기본 입력 도우미를 사용했어요.");
+        setHint("SYSTEM: 분석 결과 해석 실패. 기본 분석을 실행했습니다.");
       }
     } catch (e) {
       console.warn(e);
       const fb = fallbackParse(text);
       onDraft(fb);
       setQuestion(fb.followupQuestion || "");
-      setHint("연결 오류로 규칙 기반으로 채웠어요.");
+      setHint("SYSTEM: 연결 오류. 기본 분석을 실행했습니다.");
     } finally {
       setLoading(false);
     }
   }
 
-  const buttonLabel = loading ? "파싱중..." : "AI 파싱";
+  const buttonLabel = loading ? "ANALYZING..." : "AUTO ANALYZE";
 
   const content = (
     <>
-      <h2 className="section-title">AI 자연어 입력 ✨</h2>
+      <h2 className="section-title">COMMAND LOG</h2>
       <div className={`row ${compact ? "row-compact" : ""}`}>
         <input
           className="input"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="예: 오늘 A, B, C 했고 A가 이겼고 C가 4500원 냈어"
+          placeholder="예: 오늘 홍상우랑 이민호가 내기했고 홍상우가 4000원 냈어"
         />
         <Button disabled={loading || !input.trim()} onClick={() => submitText(input)}>
           {buttonLabel}
