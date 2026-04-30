@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Dongle:wght@400;700&family=Jua&family=Press+Start+2P&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Press+Start+2P&display=swap");
 
 :root {
   --bg: #090b1f;
@@ -31,7 +31,8 @@ body {
     linear-gradient(180deg, #151b3d 0%, var(--bg) 62%, #050714 100%);
   background-size: 24px 24px, 24px 24px, auto, auto, auto;
   color: var(--fg);
-  font-family: "Jua", "Dongle", system-ui, sans-serif;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  font-weight: 400;
 }
 
 .page {
@@ -76,13 +77,13 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   color: var(--secondary);
-  font-weight: 700;
-  font-size: 0.72rem;
+  font-weight: 400;
+  font-size: 0.62rem;
   display: inline-block;
   transform: none;
   border-bottom: 2px solid var(--secondary);
   padding-bottom: 2px;
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
   text-shadow: 2px 2px 0 var(--pixel-shadow);
 }
 
@@ -209,7 +210,7 @@ body {
 
 h1,
 .section-title {
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin: 6px 0;
@@ -217,9 +218,9 @@ h1,
 }
 
 h1 {
-  font-size: clamp(1.35rem, 3.2vw, 2.65rem);
+  font-size: clamp(1.2rem, 2.8vw, 2.25rem);
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 400;
   margin: 10px 0 6px;
   color: #fff8b7;
   text-shadow:
@@ -228,8 +229,8 @@ h1 {
 }
 
 .section-title {
-  font-size: clamp(0.9rem, 1.7vw, 1.25rem);
-  font-weight: 700;
+  font-size: clamp(0.78rem, 1.45vw, 1.05rem);
+  font-weight: 400;
   transform: none;
   color: #fff8b7;
   text-shadow: 2px 2px 0 var(--pixel-shadow);
@@ -255,7 +256,7 @@ h1 {
 }
 
 .field-label {
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.95rem;
   color: var(--secondary);
   transform: none;
@@ -266,8 +267,8 @@ h1 {
   border: 3px solid var(--border);
   background: #080b1c;
   color: var(--fg);
-  font-size: 1rem;
-  font-family: "Jua", "Dongle", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
   padding: 10px 12px;
   border-radius: 0;
   box-shadow: 4px 4px 0 0 var(--pixel-shadow);
@@ -288,9 +289,9 @@ h1 {
   color: #19131f;
   padding: 10px 14px;
   min-height: 42px;
-  font-weight: 700;
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
-  font-size: 0.68rem;
+  font-weight: 400;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 0.58rem;
   cursor: pointer;
   box-shadow: 5px 5px 0 0 var(--pixel-shadow);
   transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.1s ease-out;
@@ -355,10 +356,10 @@ h1 {
 
 .record-date {
   margin: 0 0 2px;
-  font-weight: 700;
+  font-weight: 400;
   color: var(--gold);
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
-  font-size: 0.68rem;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 0.58rem;
 }
 
 .meta-row {
@@ -377,19 +378,19 @@ h1 {
   background: var(--muted);
   padding: 4px 8px;
   font-size: 0.86rem;
-  font-weight: 700;
+  font-weight: 500;
   color: rgba(247, 243, 215, 0.78);
 }
 
 .sponsor-name {
   font-size: 1.08rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--accent);
 }
 
 .meta-value {
   font-size: 1.06rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--secondary);
 }
 
@@ -400,7 +401,7 @@ h1 {
 
 .followup {
   color: var(--secondary);
-  font-weight: 700;
+  font-weight: 500;
   margin-top: 8px;
   border-left: 3px solid var(--secondary);
   padding-left: 10px;
@@ -476,7 +477,7 @@ h1 {
 .stats-summary-bubble {
   border: 3px solid var(--border);
   padding: 12px 18px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.9rem;
   background: linear-gradient(180deg, #222c63, var(--panel));
   box-shadow: 5px 5px 0 0 var(--pixel-shadow);
@@ -497,7 +498,7 @@ h1 {
 
 .stats-summary-num {
   display: inline-block;
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
   font-size: 1em;
   margin-left: 8px;
   color: var(--gold);
@@ -514,9 +515,9 @@ h1 {
 }
 
 .stats-filter-label {
-  font-size: 0.86rem;
+  font-size: 0.68rem;
   color: var(--secondary);
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
 }
 
 .stats-filter-select {
@@ -562,8 +563,8 @@ h1 {
   background: var(--gold);
   color: #171226;
   padding: 2px 6px;
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
-  font-size: 0.58rem;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 0.5rem;
   box-shadow: 2px 2px 0 0 var(--pixel-shadow);
 }
 
@@ -589,8 +590,8 @@ h1 {
 
 .player-name {
   margin: 0;
-  font-weight: 700;
-  font-size: 1.32rem;
+  font-weight: 500;
+  font-size: 1.18rem;
   line-height: 1.2;
   color: #fff8b7;
 }
@@ -621,9 +622,9 @@ h1 {
 
 .step-title {
   margin: 2px 0 6px;
-  font-family: "Press Start 2P", "Jua", system-ui, sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-family: "Press Start 2P", "Noto Sans KR", system-ui, sans-serif;
+  font-size: 0.66rem;
+  font-weight: 400;
   transform: none;
   color: var(--gold);
 }
@@ -643,7 +644,7 @@ h1 {
   padding: 4px 8px;
   box-shadow: 2px 2px 0 0 rgba(45, 45, 45, 0.22);
   cursor: pointer;
-  font-family: "Jua", "Dongle", system-ui, sans-serif;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
   font-size: 0.95rem;
 }
 
@@ -670,7 +671,7 @@ h1 {
   padding: 8px 6px;
   text-align: center;
   box-shadow: 4px 4px 0 0 var(--pixel-shadow);
-  font-family: "Jua", "Dongle", system-ui, sans-serif;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
   font-size: 1rem;
   cursor: pointer;
   transition: transform 0.1s ease-out, box-shadow 0.1s ease-out, background-color 0.1s ease-out;
@@ -693,7 +694,7 @@ h1 {
   position: absolute;
   top: 6px;
   right: 8px;
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.95rem;
 }
 
@@ -702,7 +703,7 @@ h1 {
   border-radius: 58% 42% 44% 56% / 43% 41% 59% 57%;
   padding: 8px;
   background: var(--note);
-  font-weight: 700;
+  font-weight: 500;
   font-size: 0.95rem;
   box-shadow: 4px 4px 0 0 var(--border);
   text-align: center;

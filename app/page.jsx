@@ -113,7 +113,8 @@ export default function HomePage() {
     <main className="page pattern-global">
       <header className="hero-card">
         <div className="kicker-row">
-          <p className="hero-kicker">Lunch Battle RPG</p>
+          <p className="hero-kicker text-base">KB-7기 Lunch Battle</p>
+     
           <Button onClick={() => setIsModalOpen(true)}>NEW BATTLE</Button>
         </div>
         <div className="title-row">
